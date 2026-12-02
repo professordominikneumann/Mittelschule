@@ -80,7 +80,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface);padding:5px;border-radius:14px}
 .seg.two{grid-template-columns:repeat(2,1fr)}
 .seg button{border:0;background:transparent;color:var(--ink);padding:10px 4px;border-radius:10px;font:600 15px var(--display);cursor:pointer}
-#unitSeg{grid-template-columns:repeat(2,1fr)}
+.units{display:flex;flex-direction:column;gap:8px}
+.urow{display:flex;flex-direction:column;gap:4px}
+.ulab{font:700 13px var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-left:4px}
+.seg.one{grid-template-columns:1fr}
 .seg button small{font:500 12px var(--body);opacity:.85}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .go{border:0;background:var(--gold);color:#3A2700;font:700 22px var(--display);padding:16px;border-radius:16px;cursor:pointer;box-shadow:0 4px 0 var(--gold-dk)}
@@ -168,14 +171,17 @@ summary{cursor:pointer;font:600 16px var(--display)}
     <div class="wallet" title="Gesparte Münzen"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--gold)" stroke="var(--gold-dk)" stroke-width="2"/></svg><span class="walletN">0</span><span style="font-size:14px;font-weight:500;color:var(--muted)">gespart</span></div>
     <div class="how"><b>So geht's:</b> Oben steht ein Wort. Drei Münzen fallen herunter. Fang mit der Schatzkiste die Münze mit der richtigen Übersetzung! Bewegen mit den Pfeil-Tasten, den Knöpfen unten oder einfach auf die Spur tippen. Jede richtige Antwort = 1 Münze, jede 5. richtige Antwort hintereinander = 1 Bonus-Münze. Falsch = ein Herz weniger.<br><b>Wörter schreiben:</b> Tippe die Übersetzung ein. Richtig = 2 Münzen, mit 💡 Tipp = 1 Münze. Groß- und Kleinschreibung ist egal, statt ä/ö/ü/ß geht auch ae/oe/ue/ss. Du hast 5 Herzen.</div>
     <div class="group"><h2>Was willst du üben?</h2>
-      <div class="seg" id="unitSeg">
-        <button data-v="u2" aria-pressed="true">Unit 2<br><small>At the zoo</small></button>
-        <button data-v="u3">Unit 3<br><small>Pirates &amp; body</small></button>
-        <button data-v="u3m">Unit 3<br><small>More words</small></button>
-        <button data-v="u4">Unit 4<br><small>Feelings &amp; days</small></button>
-        <button data-v="u4m">Unit 4<br><small>More words</small></button>
-        <button data-v="u4g">Unit 4<br><small>to be</small></button>
-        <button data-v="u3g">Unit 3<br><small>have got</small></button>
+      <div id="unitSeg" class="units">
+        <div class="urow"><span class="ulab">Unit 2</span><div class="seg one">
+          <button data-v="u2" aria-pressed="true">At the zoo<br><small>Wörter</small></button></div></div>
+        <div class="urow"><span class="ulab">Unit 3</span><div class="seg">
+          <button data-v="u3">Pirates &amp; body<br><small>Wörter</small></button>
+          <button data-v="u3m">More words<br><small>Wörter</small></button>
+          <button data-v="u3g">have got<br><small>Grammatik</small></button></div></div>
+        <div class="urow"><span class="ulab">Unit 4</span><div class="seg">
+          <button data-v="u4">Feelings &amp; days<br><small>Wörter</small></button>
+          <button data-v="u4m">More words<br><small>Wörter</small></button>
+          <button data-v="u4g">to be<br><small>Grammatik</small></button></div></div>
       </div></div>
     <div class="group"><h2>Spielart</h2>
       <div class="seg two" id="playSeg">
