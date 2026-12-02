@@ -172,6 +172,9 @@ summary{cursor:pointer;font:600 16px var(--display)}
         <button data-v="u2" aria-pressed="true">Unit 2<br><small>At the zoo</small></button>
         <button data-v="u3">Unit 3<br><small>Pirates &amp; body</small></button>
         <button data-v="u3m">Unit 3<br><small>More words</small></button>
+        <button data-v="u4">Unit 4<br><small>Feelings &amp; days</small></button>
+        <button data-v="u4m">Unit 4<br><small>More words</small></button>
+        <button data-v="u4g">Unit 4<br><small>to be</small></button>
         <button data-v="u3g">Unit 3<br><small>have got</small></button>
       </div></div>
     <div class="group"><h2>Spielart</h2>
@@ -285,7 +288,45 @@ const UNITS={
   ["strong","stark, kräftig","a"],["captain","Kapitän/in","n"],["pretty","hübsch","a"],["purple","violett, lila","a"],["a lot of, lots of","viel/e","o"],
   ["bed","Bett","n"],["dream","Traum","n"],["tired","müde","a"],["to guess","raten","v"],["It's your turn.","Du bist an der Reihe.","s"],["brother","Bruder","n"],
   ["blonde","blond","a"],["real","echt; wirklich","a"],["wrong","falsch, nicht in Ordnung","a"],["Good idea.","Gute Idee.","s"],["true","wahr","a"]])},
- u3g:{name:'Unit 3 · have got / has got',short:'Unit 3 Grammatik',words:[],gram:true}};
+ u3g:{name:'Unit 3 · have got / has got',short:'Unit 3 Grammatik',words:[],gram:true,deck:n=>grammarDeck(n),
+  rule:'<tr><td>I / you / we / they</td><td>have got · haven\'t got</td></tr><tr><td>he / she / it</td><td>has got · hasn\'t got</td></tr><tr><td>Lucy and I, Schools …</td><td>have got (mehrere)</td></tr><tr><td>Ben, the captain …</td><td>has got (eine Person)</td></tr>',ruleName:'have got / has got'},
+ u4:{name:'Unit 4 · Feelings, times & days',short:'Unit 4',words:mk([
+  ["angry","wütend","f"],["happy","glücklich, fröhlich","f"],["scared","verängstigt, ängstlich","f"],["cold","kalt","f"],["hot","heiß","f"],["bored","gelangweilt","f"],
+  ["excited","aufgeregt","f"],["sad","traurig","f"],["nervous","nervös","f"],["tired","müde","f"],["proud","stolz","f"],["hungry","hungrig","f"],
+  ["morning","Morgen, Vormittag","t"],["lunchtime","Mittagszeit, Mittagspause","t"],["afternoon","Nachmittag","t"],["evening","Abend","t"],["night","Nacht","t"],
+  ["Monday","Montag","d"],["Tuesday","Dienstag","d"],["Wednesday","Mittwoch","d"],["Thursday","Donnerstag","d"],["Friday","Freitag","d"],["Saturday","Samstag","d"],["Sunday","Sonntag","d"]])},
+ u4m:{name:'Unit 4 · More words',short:'Unit 4 More',words:mk([
+  ["after","nach","o"],["day","Tag","n"],["end","Ende","n"],["fun","Spaß","n"],["Go away!","Geh weg!","s"],["to help","helfen","v"],["home","nach Hause; zu Hause; Zuhause","o"],
+  ["It's no good.","Es hat keinen Zweck.","s"],["mum","Mama, Mutti","n"],["next","nächster, nächste, nächstes","a"],["still (not)","immer noch (nicht)","o"],
+  ["a day in the life of","ein Tag im Leben von","s"],["to be asleep","schlafen","v"],["early","früh","a"],["life","Leben","n"],["lunchtime","Mittagspause","n"],["sun","Sonne","n"],
+  ["Are you OK?","Geht's dir gut?","s"],["homework","Hausaufgaben","n"],["into","in, hinein","o"],["Oh dear!","Du meine Güte!","s"],["room","Zimmer, Raum","n"],["why","warum","o"],
+  ["bad","schlecht, böse","a"],["Don't be late.","Komm nicht zu spät!","s"],["tomorrow","morgen","o"],["birthday","Geburtstag","n"],["friend","Freund, Freundin","n"],
+  ["Be yourself.","Sei du selbst.","s"],["no one else","niemand anders","o"],["bottle","Flasche","n"],["to get back","zurückholen, zurückbekommen","v"],["mad","wütend, zornig","a"],
+  ["magic","magisch","a"],["to rob","stehlen; ausrauben","v"],["to break","(zer-)brechen","v"],["to go to sleep","schlafen gehen","v"],["because","weil","o"],
+  ["It's me.","Ich bin's.","s"],["Try it!","Versuch es!","s"],["Let go!","Lass los!","s"],["What's happening?","Was ist (hier) los?","s"]])},
+ u4g:{name:'Unit 4 · to be: Fragen, Kurzantworten, verneint',short:'Unit 4 Grammatik',words:[],gram:true,deck:n=>beDeck(n),ruleName:'to be',
+  rule:'<tr><td>I</td><td>am · \'m not · Am I …? · Yes, I am. / No, I\'m not.</td></tr><tr><td>he / she / it, Nadia</td><td>is · isn\'t · Is she …? · Yes, she is. / No, she isn\'t.</td></tr><tr><td>you / we / they, Jane and Harry</td><td>are · aren\'t · Are they …? · Yes, they are. / No, they aren\'t.</td></tr><tr><td>Are you …?</td><td>Yes, I am. / No, I\'m not.</td></tr>'}};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),P=a=>a[Math.floor(Math.random()*a.length)];
+const BE_S=[['I','I','am'],['you','you','are'],['he','he','is'],['she','she','is'],['it','it','is'],['we','we','are'],['they','they','are'],
+ ['Nadia','she','is'],['Steve','he','is'],['Richard','he','is'],['our dog','it','is'],['Jane and Harry','they','are'],['Brian and Nadia','they','are'],['the tourists','they','are']];
+const BE_A=['angry','happy','scared','cold','hot','bored','excited','sad','nervous','tired','proud','hungry','late','right','from London','here'];
+const NEG={am:"'m not",is:"isn't",are:"aren't"},LONG={am:'am not',is:'is not',are:'are not'};
+const cap=x=>x[0].toUpperCase()+x.slice(1);
+function shortAns(pron,verb,yes){return yes?`Yes, ${pron} ${verb}.`:(verb==='am'?`No, I'm not.`:`No, ${pron} ${NEG[verb]}.`)}
+function beDeck(n){const out=[],seen=new Set();let id=0,g=0;
+  while(out.length<n&&g++<500){const [sub,pron,verb]=P(BE_S),adj=P(BE_A),t=R(0,2);const key=t+sub+adj;if(seen.has(key))continue;seen.add(key);
+    if(t===0){// Kurzantwort
+      const yes=Math.random()<.5;let qv=verb,ap=pron,av=verb;
+      if(sub==='you'){ap='I';av='am'} else if(sub==='I'){ap='you';av='are'}
+      const ans=shortAns(ap,av,yes);const wrongVerb=av==='is'?'are':'is';const wv=shortAns(ap==='I'?'I':ap,ap==='I'?'is':wrongVerb,yes).replace("No, I'm not.","No, I isn't.");
+      const opp=shortAns(ap,av,!yes);
+      const acc=[ans];if(!yes)acc.push(`No, ${ap} ${LONG[av]}.`);if(!yes&&av==='is')acc.push(`No, ${ap}'s not.`);if(!yes&&av==='are')acc.push(`No, ${ap}'re not.`);
+      out.push({id:id++,gram:true,en:`${cap(qv)} ${sub} ${adj}? (${yes?'✓':'✗'})`,de:ans,full:`${cap(qv)} ${sub} ${adj}? – ${ans}`,opts:[ans,wv,opp],accept:acc,ask:'Welche Kurzantwort passt?',askT:'Schreib die Kurzantwort',g:'gram'})}
+    else if(t===1){// Frage
+      const ans=cap(verb);out.push({id:id++,gram:true,en:`___ ${sub} ${adj}?`,de:ans,full:`${ans} ${sub} ${adj}?`,opts:['Am','Is','Are'],accept:[ans],ask:'Am, Is oder Are?',askT:'Schreib Am, Is oder Are',g:'gram'})}
+    else{// verneint
+      const ans=NEG[verb];out.push({id:id++,gram:true,en:`${cap(sub)} ___ ${adj}. (NOT!)`,de:ans,full:`${cap(sub)} ${ans} ${adj}.`,opts:["'m not","isn't","aren't"],accept:[ans,LONG[verb]],ask:'Welche verneinte Form passt?',askT:'Schreib die verneinte Form',g:'gram'})}}
+  return out}
 let WORDS=UNITS.u2.words;
 
 const $=id=>document.getElementById(id);
@@ -435,9 +476,9 @@ function lev(a,b){if(Math.abs(a.length-b.length)>1)return 2;const d=[...Array(b.
 function typeRound(){
   const item=S.deck[S.idx];const dir=S.mode==='mix'?(Math.random()<.5?'de-en':'en-de'):S.mode;
   const target=item.gram?item.de:dir==='de-en'?item.en:item.de;
-  const v=item.gram?[item.de,item.de.replace("n't",' not'),item.de==='has got'?"'s got":item.de==='have got'?"'ve got":item.de]:variants(target);
+  const v=item.accept?item.accept:item.gram?[item.de,item.de.replace("n't",' not'),item.de==='has got'?"'s got":item.de==='have got'?"'ve got":item.de]:variants(target);
   S.round={item,dir,opts:[],y:0,h:52,target,answers:v.map(norm),hintBase:v[0],hint:0};
-  $('ask').textContent=item.gram?'Schreib die richtige Form von have got':dir==='de-en'?'Schreib das auf Englisch':'Schreib das auf Deutsch';
+  $('ask').textContent=item.askT?item.askT:item.gram?'Schreib die richtige Form von have got':dir==='de-en'?'Schreib das auf Englisch':'Schreib das auf Deutsch';
   $('word').textContent=item.gram?item.en:dir==='de-en'?item.de:item.en;
   $('hintline').hidden=true;$('umlauts').hidden=item.gram||dir==='de-en';$('checkBtn').textContent='Prüfen';
   const inp=$('answer');inp.value='';inp.className='';inp.readOnly=false;
@@ -468,12 +509,13 @@ function newRound(){
   if(S.play==='type')return typeRound();
   const item=S.deck[S.idx];const dir=S.mode==='mix'?(Math.random()<.5?'de-en':'en-de'):S.mode;
   let opts;
-  if(item.gram){const all=['has got','have got',"hasn't got","haven't got"];const twin=item.has?(item.neg?"haven't got":'have got'):(item.neg?"hasn't got":'has got');
+  if(item.opts){opts=shuffle(item.opts).map((f,i)=>({w:{id:f===item.de?item.id:-1-i},lane:i,correct:f===item.de,text:f,alpha:1}));}
+  else if(item.gram){const all=['has got','have got',"hasn't got","haven't got"];const twin=item.has?(item.neg?"haven't got":'have got'):(item.neg?"hasn't got":'has got');
     const third=shuffle(all.filter(f=>f!==item.de&&f!==twin))[0];
     opts=shuffle([item.de,twin,third]).map((f,i)=>({w:{id:f===item.de?item.id:-1-i},lane:i,correct:f===item.de,text:f,alpha:1}));}
   else opts=shuffle([item,...distractors(item,2)]).map((w,i)=>({w,lane:i,correct:w.id===item.id,text:dir==='de-en'?w.en:w.de,alpha:1}));
   S.round={item,dir,opts,y:0,h:52};
-  $('ask').textContent=item.gram?'Welche Form passt?':dir==='de-en'?'Wie heißt das auf Englisch?':'Wie heißt das auf Deutsch?';
+  $('ask').textContent=item.ask?item.ask:item.gram?'Welche Form passt?':dir==='de-en'?'Wie heißt das auf Englisch?':'Wie heißt das auf Deutsch?';
   $('word').textContent=item.gram?item.en:dir==='de-en'?item.de:item.en;
   layoutRound();S.round.y=-S.round.h;S.state='fall';hud();}
 function layoutRound(){const r=S.round,lw=W/3;let h=52;
@@ -525,7 +567,7 @@ $('mute').addEventListener('click',()=>{S.muted=!S.muted;store.set('cc-mute',S.m
 function seg(id,key,num){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   $(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));S[key]=num?+b.dataset.v:b.dataset.v})}
 seg('playSeg','play');seg('modeSeg','mode');seg('lenSeg','len',1);seg('spdSeg','fall',1);
-const deck=()=>UNITS[S.unit].gram?grammarDeck(S.len>40?30:S.len):shuffle(WORDS).slice(0,S.len);
+const deck=()=>UNITS[S.unit].gram?UNITS[S.unit].deck(S.len>40?30:S.len):shuffle(WORDS).slice(0,S.len);
 $('start').addEventListener('click',()=>startGame(deck()));
 $('again').addEventListener('click',()=>startGame(deck()));
 $('retryMiss').addEventListener('click',()=>startGame(shuffle(S.mistakes)));
@@ -534,8 +576,7 @@ function setUnit(u){if(!UNITS[u])u='u2';S.unit=u;const U=UNITS[u];WORDS=U.words;
   $('unitSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===u));
   $('unitLine').textContent=`English · 1. Klasse · ${U.name}`;$('dirGroup').hidden=!!U.gram;
   $('allBtn').textContent=U.gram?'30':`Alle ${WORDS.length}`;
-  if(U.gram){$('vocabSum').textContent='Regel ansehen: have got / has got';
-    $('vocab').innerHTML='<tr><td>I / you / we / they</td><td>have got · haven\'t got</td></tr><tr><td>he / she / it</td><td>has got · hasn\'t got</td></tr><tr><td>Lucy and I, Schools …</td><td>have got (mehrere)</td></tr><tr><td>Ben, the captain …</td><td>has got (eine Person)</td></tr>'}
+  if(U.gram){$('vocabSum').textContent='Regel ansehen: '+U.ruleName;$('vocab').innerHTML=U.rule}
   else{$('vocabSum').textContent=`Wörterliste ansehen (${WORDS.length} Wörter)`;$('vocab').innerHTML=WORDS.map(w=>`<tr><td>${w.en}</td><td>${w.de}</td></tr>`).join('')}}
 $('unitSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setUnit(b.dataset.v)});
 setUnit(store.get('cc-unit')||'u2');
